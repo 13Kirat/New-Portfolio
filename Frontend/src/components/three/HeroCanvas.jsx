@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from "react";
 import { useInViewCanvas } from "@/lib/useInViewCanvas";
+import WebGLGuard from "./WebGLGuard";
 
 const ParticleField = lazy(() => import("./ParticleField"));
 
@@ -22,7 +23,9 @@ const HeroCanvas = () => {
     <div ref={ref} className="absolute inset-0">
       {enabled && hasBeenVisible && (
         <Suspense fallback={null}>
-          <ParticleField density="high" frameloop={isInView ? "always" : "never"} />
+          <WebGLGuard>
+            <ParticleField density="high" frameloop={isInView ? "always" : "never"} />
+          </WebGLGuard>
         </Suspense>
       )}
     </div>
